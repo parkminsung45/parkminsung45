@@ -14,10 +14,10 @@ SANS = ("-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', "
 MONO = "'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace"
 
 THEMES = {
-    "light": dict(bg="#F6F8FA", border="#D1D9E0", text="#1F2328", body="#3B434B",
+    "light": dict(page="#FFFFFF", bg="#F6F8FA", border="#D1D9E0", text="#1F2328", body="#3B434B",
                   muted="#6E7781", faint="#D8DEE4", accent="#2F5BD3", rust="#C2552E",
                   chip="#FFFFFF", curve="#8C959F"),
-    "dark": dict(bg="#151B23", border="#3D444D", text="#E6EDF3", body="#C9D1D9",
+    "dark": dict(page="#0D1117", bg="#151B23", border="#3D444D", text="#E6EDF3", body="#C9D1D9",
                  muted="#8B949E", faint="#2A313A", accent="#7AA2F7", rust="#F08A5D",
                  chip="#0D1117", curve="#6E7681"),
 }
@@ -96,39 +96,73 @@ def t(x, y, s, size, color, weight=400, mono=False, anchor="start", extra=""):
 
 
 # ---------- header ----------
+# (date, label, x 0..1, height 0..1). Illustrative growth curve: the order and
+# dates are real, the spacing and heights are not a measured scale.
+LIFE = [
+    ("2023.03", "FDS Lab", .09, .08),
+    ("2026.06", "Bubble paper", .31, .18),
+    ("2026.07", "NLP bootcamp", .46, .29),
+    ("2026.09", "DI Lab", .60, .44),
+    ("2026.11", "OIBC poster", .74, .64),
+]
+LIFE_START, LIFE_PEAK = (0, .04), (.96, .98)
+
+
 def header(c):
     W, H = 1000, 230
-    cx0, cy0, cw, ch = 610, 40, 370, 150
+    cx0, cy0, cw, ch = 520, 24, 466, 166
+    base = cy0 + ch
+
+    def at(x, y):
+        return cx0 + x * cw, base - y * ch
+
+    pts = [at(*LIFE_START)] + [at(x, y) for _, _, x, y in LIFE]
+    peak = at(*LIFE_PEAK)
+    past = smooth(pts)
+    nx, ny = pts[-1]
+    # continue along the curve's own slope, up to the peak
+    sx, sy = nx - pts[-2][0], ny - pts[-2][1]
+    k = (peak[0] - nx) * .38 / sx
+    ahead = (f"M{nx:.1f},{ny:.1f} C{nx + sx * k:.1f},{ny + sy * k:.1f} "
+             f"{peak[0] - 32:.1f},{peak[1] + 17:.1f} {peak[0]:.1f},{peak[1]:.1f}")
+    style = (".pulse{transform-origin:%.1fpx %.1fpx;animation:p 2.4s ease-out infinite}"
+             "@keyframes p{0%%{opacity:.7;transform:scale(1)}80%%,100%%{opacity:0;transform:scale(3)}}"
+             ".flow{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}"
+             "@media (prefers-reduced-motion:reduce){.pulse,.flow{animation:none}}"
+             % (nx, ny))
     grid = "".join(
         f'<line x1="{cx0}" x2="{cx0 + cw}" y1="{cy0 + i * ch / 4:.1f}" y2="{cy0 + i * ch / 4:.1f}" '
         f'stroke="{c["faint"]}" stroke-dasharray="2 5"/>' for i in range(5))
-    dot = smooth(scale(DOTCOM, cx0, cy0, cw, ch))
-    ai_pts = scale(AI, cx0, cy0, cw, ch)
-    ai = smooth(ai_pts)
-    nx, ny = ai_pts[-1]
-    px, py = scale([(.58, .14)], cx0, cy0, cw, ch)[0]
-    stages = ["DISPLACEMENT", "BOOM", "EUPHORIA", "PROFIT TAKING", "PANIC"]
-    labels = "".join(
-        t(cx0 + cw * (i + .5) / 5, cy0 + ch + 24, s, 8.5, c["muted"], mono=True, anchor="middle",
-          extra='letter-spacing="0.6"') for i, s in enumerate(stages))
-    style = (".pulse{transform-origin:%.1fpx %.1fpx;animation:p 2.4s ease-out infinite}"
-             "@keyframes p{0%%{opacity:.7;transform:scale(1)}80%%,100%%{opacity:0;transform:scale(3)}}"
-             % (nx, ny))
+    marks = ""
+    for i, (date, lab, x, y) in enumerate(LIFE):
+        px, py = at(x, y)
+        now = i == len(LIFE) - 1
+        marks += (f'<line x1="{px:.1f}" x2="{px:.1f}" y1="{py + 8:.1f}" y2="{base}" '
+                  f'stroke="{c["accent"]}" stroke-dasharray="1 4" opacity=".45"/>')
+        if not now:
+            marks += (f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{c["page"]}" '
+                      f'stroke="{c["accent"]}" stroke-width="2"/>')
+        marks += t(px - 7 if i else px, py - (10 if i else 13), lab, 11, c["text"] if now else c["body"],
+                   700 if now else 500, anchor="end" if i else "middle")
+        marks += t(px, base + 18, date, 9.5, c["accent"] if now else c["muted"], 600, mono=True, anchor="middle")
     body = f"""
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="{c["accent"]}" stop-opacity=".22"/><stop offset="1" stop-color="{c["accent"]}" stop-opacity="0"/>
+</linearGradient></defs>
 {t(8, 64, "UNIST · INDUSTRIAL ENGINEERING", 12, c["accent"], 600, mono=True, extra='letter-spacing="2"')}
 {t(4, 124, "Minsung Park", 54, c["text"], 700, extra='letter-spacing="-1.8"')}
 {t(8, 166, "박민성", 19, c["text"], 600)}
 {t(76, 166, "금융 데이터와 텍스트로 시장을 읽는 방법을 공부합니다", 17, c["muted"])}
 {grid}
-<path d="{dot}" stroke="{c["rust"]}" stroke-width="2" stroke-linecap="round" opacity=".75"/>
-<path d="{ai}" stroke="{c["accent"]}" stroke-width="2.6" stroke-linecap="round"/>
+<path d="{past} L{nx:.1f},{base} L{pts[0][0]:.1f},{base} Z" fill="url(#g)"/>
+<path d="{past}" stroke="{c["accent"]}" stroke-width="2.8" stroke-linecap="round"/>
+<path d="{ahead}" stroke="{c["rust"]}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 6" class="flow"/>
+{marks}
 <circle cx="{nx:.1f}" cy="{ny:.1f}" r="5" fill="{c["accent"]}" class="pulse"/>
-<circle cx="{nx:.1f}" cy="{ny:.1f}" r="4.5" fill="{c["accent"]}"/>
-<g>
-{t(nx - 12, ny + 4, "2026", 10, c["accent"], 600, mono=True, anchor="end")}
-{t(px + 10, py - 6, "2000", 10, c["rust"], 600, mono=True)}
-</g>
-{labels}
+<circle cx="{nx:.1f}" cy="{ny:.1f}" r="5" fill="{c["accent"]}"/>
+<circle cx="{peak[0]:.1f}" cy="{peak[1]:.1f}" r="5" fill="{c["page"]}" stroke="{c["rust"]}" stroke-width="2"/>
+{t(peak[0] - 12, peak[1] + 4, "PEAK", 10, c["rust"], 700, mono=True, anchor="end", extra='letter-spacing="1"')}
+{t(peak[0], base + 18, "NEXT", 9.5, c["rust"], 600, mono=True, anchor="middle")}
 """
     return svg(W, H, body, style)
 

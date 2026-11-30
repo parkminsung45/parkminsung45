@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Minsung Park"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Minsung Park, with a growth curve: 2023.03 Financial Data Science Lab, 2026.06 bubble paper, 2026.07 NLP bootcamp, 2026.09 Data Intelligence Lab, 2026.11 OIBC poster, next: peak"></picture>
 
 <p>
 <a href="https://github.com/parkminsung45/dotcom-vs-ai-bubble/blob/main/paper/IE412_Report_MinsungPark.pdf">Paper</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/parkminsung45/oibc-2026-solar-forecast/blob/main/poster/OIBC2026_poster.pdf">Poster</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/parkminsung45/UNIST_Data-Intelligence-Lab-AIGS-">Lab notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://upbit-spread-rl-dashboard.vercel.app">Trading dashboard</a>
