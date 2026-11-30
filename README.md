@@ -4,7 +4,7 @@
 <a href="https://github.com/parkminsung45/dotcom-vs-ai-bubble/blob/main/paper/IE412_Report_MinsungPark.pdf">Paper</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/parkminsung45/UNIST_Data-Intelligence-Lab-AIGS-">Lab notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://upbit-spread-rl-dashboard.vercel.app">Trading dashboard</a>
 </p>
 
-UNIST 산업공학과에서 금융공학과 데이터를 공부하고 있습니다. 시장 데이터와 뉴스 같은 텍스트를 함께 보는 문제, 그리고 LLM을 추천과 검색에 붙이는 문제에 관심이 많습니다.
+금융공학 / 데이터 / 추천 시스템을 공부하고 있습니다. 시장 데이터와 뉴스 같은 텍스트를 함께 보는 문제, 그리고 LLM을 추천과 검색에 붙이는 문제에 관심이 많습니다.
 
 <br>
 
