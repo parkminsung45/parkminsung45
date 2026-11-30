@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" fill="none">
+<style></style>
+<rect x="1" y="1" width="998" height="338" rx="14" fill="#F6F8FA" stroke="#D1D9E0"/>
+<text x="40.0" y="50.0" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" fill="#2F5BD3" text-anchor="start" letter-spacing="1.6">POSTER SESSION  ·  POSTECH OIBC CHALLENGE  ·  2026</text>
+<text x="40.0" y="90.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1F2328" text-anchor="start" letter-spacing="-0.4">Settlement-Aware Day-Ahead Solar Forecasting</text>
+<text x="40.0" y="121.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1F2328" text-anchor="start" letter-spacing="-0.4">and Composition of Two Aggregated Resources</text>
+<text x="40.0" y="150.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#6E7781" text-anchor="start" font-style="italic">Minsung Park, Sumin Cho  ·  UNIST Industrial Engineering</text>
+<text x="40.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#3B434B" text-anchor="start" >태양광 발전소 253곳을 두 집합자원으로 나누고 하루 전 발전량을 예측했습니다. 과거</text>
+<text x="40.0" y="209.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#3B434B" text-anchor="start" >발전량보다 일기예보가 핵심 신호임을 보이고, 시간 순서를 지킨 검증으로 정산 페널티를</text>
+<text x="40.0" y="232.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#3B434B" text-anchor="start" >줄였습니다.</text>
+<text x="40.0" y="280.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#2F5BD3" text-anchor="start" letter-spacing="-1">−65%</text>
+<text x="40.0" y="301.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start" >검증 페널티</text>
+<text x="40.0" y="318.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6E7781" text-anchor="start" >기후값 대비</text>
+<line x1="208" x2="208" y1="254" y2="320" stroke="#D1D9E0"/>
+<text x="230.0" y="280.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#C2552E" text-anchor="start" letter-spacing="-1">−21%</text>
+<text x="230.0" y="301.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start" >검증 페널티</text>
+<text x="230.0" y="318.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6E7781" text-anchor="start" >주최측 베이스라인 대비</text>
+<line x1="398" x2="398" y1="254" y2="320" stroke="#D1D9E0"/>
+<text x="420.0" y="280.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#2F5BD3" text-anchor="start" letter-spacing="-1">253</text>
+<text x="420.0" y="301.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start" >태양광 발전소</text>
+<text x="420.0" y="318.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6E7781" text-anchor="start" >42.7 MW, 집합자원 2개</text>
+<text x="662.0" y="52.0" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" fill="#6E7781" text-anchor="start" letter-spacing="1.2">PENALTY, FOLDS A + B (M KRW)</text>
+<text x="662.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3B434B" text-anchor="start" >AR(2) clear-sky index</text>
+<rect x="662" y="90" width="250.0" height="14" rx="3" fill="#8C959F" opacity="0.45"/>
+<text x="920.0" y="101.5" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#1F2328" text-anchor="start" >507.2</text>
+<text x="662.0" y="132.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3B434B" text-anchor="start" >Ridge, NWP features</text>
+<rect x="662" y="140" width="144.2" height="14" rx="3" fill="#8C959F" opacity="0.45"/>
+<text x="814.2" y="151.5" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#1F2328" text-anchor="start" >292.5</text>
+<text x="662.0" y="182.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3B434B" text-anchor="start" >Organizer LightGBM</text>
+<rect x="662" y="190" width="118.9" height="14" rx="3" fill="#8C959F" opacity="0.45"/>
+<text x="788.9" y="201.5" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#1F2328" text-anchor="start" >241.2</text>
+<text x="662.0" y="232.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3B434B" text-anchor="start" >GBDT + MLP</text>
+<rect x="662" y="240" width="99.1" height="14" rx="3" fill="#2F5BD3" opacity="0.5"/>
+<text x="769.1" y="251.5" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#1F2328" text-anchor="start" >201.1</text>
+<text x="662.0" y="282.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1F2328" text-anchor="start" >MLP + GRU + LightGBM</text>
+<rect x="662" y="290" width="94.2" height="14" rx="3" fill="#2F5BD3" opacity="1"/>
+<text x="764.2" y="301.5" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#1F2328" text-anchor="start" >191.1</text>
+</svg>

@@ -156,10 +156,10 @@ def paper(c):
     for i, (big, lab, sub) in enumerate(stats):
         x = sx + i * 190
         if i:
-            out.append(f'<line x1="{x - 22}" x2="{x - 22}" y1="254" y2="310" stroke="{c["border"]}"/>')
-        out.append(t(x, 284, big, 32, c["accent"] if i != 1 else c["rust"], 700, extra='letter-spacing="-1"'))
-        out.append(t(x, 306, lab, 12, c["text"], 600))
-        out.append(t(x + text_w(lab, 12) * 1.08 + 8, 306, sub, 11.5, c["muted"]))
+            out.append(f'<line x1="{x - 22}" x2="{x - 22}" y1="254" y2="320" stroke="{c["border"]}"/>')
+        out.append(t(x, 280, big, 32, c["accent"] if i != 1 else c["rust"], 700, extra='letter-spacing="-1"'))
+        out.append(t(x, 301, lab, 12, c["text"], 600))
+        out.append(t(x, 318, sub, 11.5, c["muted"]))
 
     # mini Minsky chart
     cx0, cy0, cw, ch = 662, 70, 300, 196
@@ -186,6 +186,49 @@ def paper(c):
         lx = cx0 + 2 + j * 160
         out.append(f'<line x1="{lx}" x2="{lx + 18}" y1="{ly}" y2="{ly}" stroke="{col}" stroke-width="2" stroke-dasharray="4 3"/>')
         out.append(t(lx + 24, ly + 3.5, lab, 10, c["muted"], mono=True))
+    return svg(W, H, "\n".join(out))
+
+
+# ---------- poster session ----------
+PENALTY = [("AR(2) clear-sky index", 507.2, 0), ("Ridge, NWP features", 292.5, 0),
+           ("Organizer LightGBM", 241.2, 0), ("GBDT + MLP", 201.1, 1),
+           ("MLP + GRU + LightGBM", 191.1, 2)]
+
+
+def poster(c):
+    W, H = 1000, 340
+    L = 40
+    out = [f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="{c["bg"]}" stroke="{c["border"]}"/>']
+    out.append(t(L, 50, "POSTER SESSION  ·  POSTECH OIBC CHALLENGE  ·  2026", 11, c["accent"], 600, mono=True,
+                 extra='letter-spacing="1.6"'))
+    out.append(t(L, 90, "Settlement-Aware Day-Ahead Solar Forecasting", 25, c["text"], 700, extra='letter-spacing="-0.4"'))
+    out.append(t(L, 121, "and Composition of Two Aggregated Resources", 25, c["text"], 700, extra='letter-spacing="-0.4"'))
+    out.append(t(L, 150, "Minsung Park, Sumin Cho  ·  UNIST Industrial Engineering", 13.5, c["muted"],
+                 extra='font-style="italic"'))
+    desc = ("태양광 발전소 253곳을 두 집합자원으로 나누고 하루 전 발전량을 예측했습니다. "
+            "과거 발전량보다 일기예보가 핵심 신호임을 보이고, 시간 순서를 지킨 검증으로 정산 페널티를 줄였습니다.")
+    for i, line in enumerate(wrap(desc, 14.5, 560)):
+        out.append(t(L, 186 + i * 23, line, 14.5, c["body"]))
+    stats = [("−65%", "검증 페널티", "기후값 대비"), ("−21%", "검증 페널티", "주최측 베이스라인 대비"),
+             ("253", "태양광 발전소", "42.7 MW, 집합자원 2개")]
+    for i, (big, lab, sub) in enumerate(stats):
+        x = L + i * 190
+        if i:
+            out.append(f'<line x1="{x - 22}" x2="{x - 22}" y1="254" y2="320" stroke="{c["border"]}"/>')
+        out.append(t(x, 280, big, 32, c["accent"] if i != 1 else c["rust"], 700, extra='letter-spacing="-1"'))
+        out.append(t(x, 301, lab, 12, c["text"], 600))
+        out.append(t(x, 318, sub, 11.5, c["muted"]))
+    # penalty bars (poster, Model Comparison)
+    x0, full = 662, 250
+    out.append(t(x0, 52, "PENALTY, FOLDS A + B (M KRW)", 10, c["muted"], 600, mono=True, extra='letter-spacing="1.2"'))
+    for i, (lab, v, lvl) in enumerate(PENALTY):
+        y = 82 + i * 50
+        w = full * v / 507.2
+        fill = c["accent"] if lvl else c["curve"]
+        op = {0: .45, 1: .5, 2: 1}[lvl]
+        out.append(t(x0, y, lab, 11.5, c["text"] if lvl == 2 else c["body"], 700 if lvl == 2 else 400))
+        out.append(f'<rect x="{x0}" y="{y + 8}" width="{w:.1f}" height="14" rx="3" fill="{fill}" opacity="{op}"/>')
+        out.append(t(x0 + w + 8, y + 19.5, f"{v:.1f}", 11.5, c["text"], 700 if lvl == 2 else 400, mono=True))
     return svg(W, H, "\n".join(out))
 
 
@@ -271,6 +314,7 @@ if __name__ == "__main__":
     for mode, c in THEMES.items():
         (OUT / f"header-{mode}.svg").write_text(header(c))
         (OUT / f"paper-{mode}.svg").write_text(paper(c))
+        (OUT / f"poster-{mode}.svg").write_text(poster(c))
         (OUT / f"experience-{mode}.svg").write_text(experience(c))
         for key, cat, title, desc, tags in CARDS:
             (OUT / "cards" / f"{key}-{mode}.svg").write_text(card(c, cat, title, desc, tags))

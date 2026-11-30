@@ -1,7 +1,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Minsung Park"></picture>
 
 <p>
-<a href="https://github.com/parkminsung45/dotcom-vs-ai-bubble/blob/main/paper/IE412_Report_MinsungPark.pdf">Paper</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/parkminsung45/UNIST_Data-Intelligence-Lab-AIGS-">Lab notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://upbit-spread-rl-dashboard.vercel.app">Trading dashboard</a>
+<a href="https://github.com/parkminsung45/dotcom-vs-ai-bubble/blob/main/paper/IE412_Report_MinsungPark.pdf">Paper</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/parkminsung45/oibc-2026-solar-forecast/blob/main/poster/OIBC2026_poster.pdf">Poster</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/parkminsung45/UNIST_Data-Intelligence-Lab-AIGS-">Lab notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://upbit-spread-rl-dashboard.vercel.app">Trading dashboard</a>
 </p>
 
 금융공학 / 데이터 / 추천 시스템을 공부하고 있습니다. 시장 데이터와 뉴스 같은 텍스트를 함께 보는 문제, 그리고 LLM을 추천과 검색에 붙이는 문제에 관심이 많습니다.
@@ -9,6 +9,12 @@
 <br>
 
 <a href="https://github.com/parkminsung45/dotcom-vs-ai-bubble"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-dark.svg"><img src="assets/paper-light.svg" width="100%" alt="Comparing the Dot-com Bubble and the Current Semiconductor/AI Bubble"></picture></a>
+
+<br>
+
+### Poster Session
+
+<a href="https://github.com/parkminsung45/oibc-2026-solar-forecast"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/poster-dark.svg"><img src="assets/poster-light.svg" width="100%" alt="Poster: Settlement-Aware Day-Ahead Solar Forecasting and Composition of Two Aggregated Resources. Minsung Park, Sumin Cho. 2026 POSTECH OIBC Big Data Challenge"></picture></a>
 
 <br>
 
