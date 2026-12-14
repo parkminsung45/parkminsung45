@@ -224,9 +224,10 @@ def paper(c):
 
 
 # ---------- poster session ----------
-PENALTY = [("AR(2) clear-sky index", 507.2, 0), ("Ridge, NWP features", 292.5, 0),
-           ("Organizer LightGBM", 241.2, 0), ("GBDT + MLP", 201.1, 1),
-           ("MLP + GRU + LightGBM", 191.1, 2)]
+# settlement loss, Forward 12 mo validation (poster table)
+LOSS = [("XGBoost · site weather", 164.25, 0), ("Neural · site weather", 144.55, 0),
+        ("XGBoost · + GFS / KMA", 130.71, 1), ("Neural · + GFS / KMA", 130.30, 1),
+        ("30:70 blend · + GFS / KMA", 124.64, 2)]
 
 
 def poster(c):
@@ -235,16 +236,16 @@ def poster(c):
     out = [f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="{c["bg"]}" stroke="{c["border"]}"/>']
     out.append(t(L, 50, "POSTER SESSION  ·  POSTECH OIBC CHALLENGE  ·  2026", 11, c["accent"], 600, mono=True,
                  extra='letter-spacing="1.6"'))
-    out.append(t(L, 90, "Settlement-Aware Day-Ahead Solar Forecasting", 25, c["text"], 700, extra='letter-spacing="-0.4"'))
-    out.append(t(L, 121, "and Composition of Two Aggregated Resources", 25, c["text"], 700, extra='letter-spacing="-0.4"'))
+    out.append(t(L, 90, "Day-Ahead Quantile Forecasting of Aggregated", 23.5, c["text"], 700, extra='letter-spacing="-0.4"'))
+    out.append(t(L, 121, "Solar Power by Blending XGBoost and Neural Models", 23.5, c["text"], 700, extra='letter-spacing="-0.4"'))
     out.append(t(L, 150, "Minsung Park, Sumin Cho  ·  UNIST Industrial Engineering", 13.5, c["muted"],
                  extra='font-style="italic"'))
-    desc = ("태양광 발전소 253곳을 두 집합자원으로 나누고 하루 전 발전량을 예측했습니다. "
-            "과거 발전량보다 일기예보가 핵심 신호임을 보이고, 시간 순서를 지킨 검증으로 정산 페널티를 줄였습니다.")
+    desc = ("태양광 발전소 253곳의 포트폴리오 발전량을 하루 전에 분위수로 예측했습니다. "
+            "수치예보모델의 일사·운량 예보를 더하고, XGBoost와 신경망의 분위수를 섞어 정산 손실을 줄였습니다.")
     for i, line in enumerate(wrap(desc, 14.5, 560)):
         out.append(t(L, 186 + i * 23, line, 14.5, c["body"]))
-    stats = [("−65%", "검증 페널티", "기후값 대비"), ("−21%", "검증 페널티", "주최측 베이스라인 대비"),
-             ("253", "태양광 발전소", "42.7 MW, 집합자원 2개")]
+    stats = [("−12%", "일사·운량 예보 추가", "검증 3기간 −11.6~12.5%"), ("−4.4%", "30:70 분위수 블렌딩", "신경망 단독 대비, 12개월"),
+             ("253", "태양광 발전소", "42.66 MW, 포트폴리오 2개")]
     for i, (big, lab, sub) in enumerate(stats):
         x = L + i * 190
         if i:
@@ -252,17 +253,17 @@ def poster(c):
         out.append(t(x, 280, big, 32, c["accent"] if i != 1 else c["rust"], 700, extra='letter-spacing="-1"'))
         out.append(t(x, 301, lab, 12, c["text"], 600))
         out.append(t(x, 318, sub, 11.5, c["muted"]))
-    # penalty bars (poster, Model Comparison)
     x0, full = 662, 250
-    out.append(t(x0, 52, "PENALTY, FOLDS A + B (M KRW)", 10, c["muted"], 600, mono=True, extra='letter-spacing="1.2"'))
-    for i, (lab, v, lvl) in enumerate(PENALTY):
+    out.append(t(x0, 52, "SETTLEMENT LOSS, FORWARD 12 MO (M KRW)", 10, c["muted"], 600, mono=True, extra='letter-spacing="1.2"'))
+    top = max(v for _, v, _ in LOSS)
+    for i, (lab, v, lvl) in enumerate(LOSS):
         y = 82 + i * 50
-        w = full * v / 507.2
+        w = full * v / top
         fill = c["accent"] if lvl else c["curve"]
         op = {0: .45, 1: .5, 2: 1}[lvl]
         out.append(t(x0, y, lab, 11.5, c["text"] if lvl == 2 else c["body"], 700 if lvl == 2 else 400))
         out.append(f'<rect x="{x0}" y="{y + 8}" width="{w:.1f}" height="14" rx="3" fill="{fill}" opacity="{op}"/>')
-        out.append(t(x0 + w + 8, y + 19.5, f"{v:.1f}", 11.5, c["text"], 700 if lvl == 2 else 400, mono=True))
+        out.append(t(x0 + w + 8, y + 19.5, f"{v:.2f}", 11.5, c["text"], 700 if lvl == 2 else 400, mono=True))
     return svg(W, H, "\n".join(out))
 
 
@@ -284,8 +285,8 @@ CARDS = [
      "어휘 불일치 문제를 겨냥해 present/absent 키프레이즈를 함께 생성하고 TF-IDF, KeyBERT, KeyBART와 비교",
      ["KeyBERT", "KeyBART", "Transformers"]),
     ("oibc", "FORECASTING · COMPETITION", "OIBC 2026 Solar Forecast",
-     "태양광 발전소를 두 개의 집합자원(VPP)으로 묶고 각 집합자원의 하루 전 발전량을 예측",
-     ["Time Series", "VPP", "Python"]),
+     "GFS·KMA 일사·운량 예보와 XGBoost·BiGRU 분위수 블렌딩으로 태양광 포트폴리오의 하루 전 발전량 예측",
+     ["XGBoost", "BiGRU", "Quantile", "NWP"]),
     ("glip", "DIGITAL HEALTH · HACKATHON", "GLIP",
      "GLP-1 약물 사용자를 위한 아바타 기반 셀프케어 서비스 기획. 4th UU Digital Healthcare Hackathon 2026",
      ["Service Design", "Digital Health"]),
